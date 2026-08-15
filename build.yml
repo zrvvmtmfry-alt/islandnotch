@@ -1,0 +1,25 @@
+name: Build NotchIsland
+
+on:
+  workflow_dispatch:   # manuell über "Run workflow" auf GitHub startbar
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-14   # echter Mac-Server, kostenlos für öffentliche Repos
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      - name: App bauen (build.sh)
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: DMG als Download bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: NotchIsland-dmg
+          path: NotchIsland.dmg
